@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Karwan 2.0 Lucky Draw – Marwari Yuva Manch</title>
+    <meta name="claude:search"
+        content="Lucky draw app for the Marwari Yuva Manch Karwan 2.0 event. An organiser enters the prize list and serial range (1001 to 5999); delegates press RUN to draw one winning number per prize, with the prize shown beforehand. Maroon and gold stage design; works like a raffle or tombola.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #4a0d14;
+            --bg2: #2e070c;
+            --gold: #f2b632;
+            --gold2: #ffd97a;
+            --ivory: #fff6e2;
+            --mut: #e8c9a0;
+            --card: #5e1620;
+            --line: #8a2c38;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:light) {
+            :root:not([data-theme="dark"]) {
+                --bg: #5a1018
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #4a0d14
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 50% 0, var(--bg) 0, var(--bg2) 75%) var(--bg2);
+            color: var(--ivory);
+            font: 18px/1.5 'Mukta', system-ui, sans-serif
+        }
+
+        .band {
+            height: 10px;
+            background: repeating-linear-gradient(90deg, var(--gold) 0 18px, var(--bg2) 18px 24px, #c2362f 24px 42px, var(--bg2) 42px 48px)
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 5vw;
+            flex-wrap: wrap
+        }
+
+        .org {
+            font-family: 'Rozha One', Georgia, serif;
+            font-size: clamp(20px, 3vw, 30px);
+            color: var(--gold2);
+            line-height: 1.1
+        }
+
+        .org small {
+            display: block;
+            font: 600 14px 'Mukta', sans-serif;
+            color: var(--mut);
+            margin-top: 4px
+        }
+
+        .btn {
+            font: 600 16px 'Mukta', sans-serif;
+            border: 1.5px solid var(--gold);
+            background: transparent;
+            color: var(--gold2);
+            border-radius: 999px;
+            padding: 8px 20px;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: rgba(242, 182, 50, .15)
+        }
+
+        .btn:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--gold2);
+            outline-offset: 2px
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 5vw 40px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 28px
+        }
+
+        @media(max-width:860px) {
+            main {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .stage {
+            text-align: center;
+            padding: 36px 20px 40px;
+            border: 2px solid var(--gold);
+            border-radius: 28px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .18));
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 14px
+        }
+
+        .stage h1 {
+            font-family: 'Rozha One', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(34px, 6vw, 60px);
+            margin: 0;
+            color: var(--gold2)
+        }
+
+        .lbl {
+            color: var(--mut);
+            font-size: 17px;
+            margin: 0
+        }
+
+        .prize {
+            font-family: 'Rozha One', Georgia, serif;
+            font-size: clamp(30px, 5.5vw, 56px);
+            line-height: 1.15;
+            color: var(--ivory);
+            margin: 0;
+            max-width: 20ch
+        }
+
+        .run {
+            font: 800 clamp(28px, 5vw, 44px) 'Mukta', sans-serif;
+            letter-spacing: .14em;
+            border: 0;
+            color: #3b0a10;
+            background: linear-gradient(180deg, var(--gold2), var(--gold));
+            padding: 14px 64px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #9a6a0d, 0 14px 30px rgba(0, 0, 0, .45);
+            transition: transform .08s, box-shadow .08s
+        }
+
+        .run:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #9a6a0d
+        }
+
+        .run:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px
+        }
+
+        .num {
+            font-family: 'Rozha One', Georgia, serif;
+            font-size: clamp(90px, 22vw, 200px);
+            line-height: 1;
+            color: var(--gold2);
+            text-shadow: 0 0 40px rgba(242, 182, 50, .45);
+            animation: pop .5s cubic-bezier(.2, 1.6, .4, 1)
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.4);
+                opacity: 0
+            }
+        }
+
+        .wait {
+            font-size: 28px;
+            color: var(--gold2);
+            animation: pulse 1s infinite
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .35
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .num,
+            .wait {
+                animation: none
+            }
+        }
+
+        .link {
+            background: none;
+            border: 0;
+            color: var(--mut);
+            text-decoration: underline;
+            font: 16px 'Mukta', sans-serif;
+            cursor: pointer;
+            margin-top: 6px
+        }
+
+        aside {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 18px;
+            align-self: start
+        }
+
+        aside h2 {
+            font-family: 'Rozha One', Georgia, serif;
+            font-weight: 400;
+            margin: 0 0 10px;
+            font-size: 22px;
+            color: var(--gold2)
+        }
+
+        .w {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .w b {
+            color: var(--gold2);
+            font-size: 20px
+        }
+
+        .w s {
+            opacity: .5
+        }
+
+        .empty {
+            color: var(--mut);
+            margin: 0
+        }
+
+        .panel {
+            grid-column: 1/-1;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px
+        }
+
+        .panel[hidden] {
+            display: none
+        }
+
+        .panel h2 {
+            margin: 0 0 4px;
+            font-family: 'Rozha One', Georgia, serif;
+            font-weight: 400;
+            color: var(--gold2)
+        }
+
+        .row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 14px 0
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px
+        }
+
+        input[type=number],
+        textarea {
+            width: 100%;
+            font: 18px 'Mukta', sans-serif;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--line);
+            background: var(--bg2);
+            color: var(--ivory)
+        }
+
+        textarea {
+            min-height: 170px
+        }
+
+        .hint {
+            color: var(--mut);
+            font-size: 15px;
+            margin: 2px 0 0
+        }
+
+        .msg {
+            color: var(--gold2);
+            font-weight: 600;
+            min-height: 1.5em
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                color: #000
+            }
+
+            .stage,
+            header .btn,
+            .panel {
+                display: none
+            }
+
+            main {
+                display: block
+            }
+
+            aside {
+                background: none;
+                border: 0;
+                color: #000
+            }
+
+            .w b {
+                color: #000
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="band"></div>
+    <header>
+        <div class="org">मारवाड़ी युवा मंच<small>Marwari Yuva Manch</small></div>
+        <button class="btn" id="edit">Edit prizes</button>
+    </header>
+    <main>
+        <section class="panel" id="panel" hidden>
+            <h2>Edit prizes and range</h2>
+            <p class="hint">Type one prize per line. Each line is one draw. Add or edit before the event starts.</p>
+            <div class="row">
+                <div style="flex:2;min-width:240px"><label for="prizes">Prizes</label><textarea id="prizes"
+                        placeholder="Gold coin&#10;Smart TV&#10;Bicycle"></textarea></div>
+                <div style="flex:1;min-width:200px">
+                    <label for="from">First serial no.</label><input type="number" id="from">
+                    <label for="to" style="margin-top:12px">Last serial no.</label><input type="number" id="to">
+                    <label style="margin-top:14px;font-weight:400"><input type="checkbox" id="rev"> Draw from the last
+                        prize to the first</label>
+                </div>
+            </div>
+            <button class="btn" id="save">Save</button>
+            <button class="btn" id="reset" style="margin-left:8px">Clear all results</button>
+            <p class="msg" id="msg" role="status"></p>
+        </section>
+        <section class="stage" id="stage" aria-live="polite"></section>
+        <aside>
+            <h2>Winners</h2>
+            <div id="wins"></div>
+        </aside>
+    </main>
+    <script>
+        var KEY = 'myk-karwan2-draw';
+        var S = { prizes: [], from: 1001, to: 5999, rev: false, wins: [] };
+        try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && p.prizes) S = p; } } catch (e) { }
+        function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+        var $ = function (i) { return document.getElementById(i) };
+        var phase = 'ready', cur = null;
+
+        function order() { var a = S.prizes.map(function (_, i) { return i }); return S.rev ? a.reverse() : a; }
+        function valid() { return S.wins.filter(function (w) { return !w.void }); }
+        function nextIdx() { var d = {}; valid().forEach(function (w) { d[w.i] = 1 }); var o = order(); for (var k = 0; k < o.length; k++)if (!d[o[k]]) return o[k]; return -1; }
+        function used(n) { return S.wins.some(function (w) { return w.no === n }); }
+        function rnd(max) { var b = new Uint32Array(1), lim = Math.floor(4294967296 / max) * max; do { crypto.getRandomValues(b) } while (b[0] >= lim); return b[0] % max; }
+        function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+
+        function render() {
+            var st = $('stage'); st.textContent = '';
+            var total = S.to - S.from + 1, left = total - S.wins.length, idx = nextIdx();
+            st.appendChild(mk('p', 'lbl', 'Karwan 2.0 · Lucky Draw'));
+            if (!S.prizes.length) { st.appendChild(mk('h1', '', 'No prizes yet')); st.appendChild(mk('p', 'lbl', 'Tap "Edit prizes" to add the prize list.')); }
+            else if (phase === 'wait') { st.appendChild(mk('p', 'lbl', 'Prize')); st.appendChild(mk('p', 'prize', S.prizes[cur])); st.appendChild(mk('p', 'wait', 'Drawing…')); }
+            else if (phase === 'show') {
+                st.appendChild(mk('p', 'lbl', 'Winner of')); st.appendChild(mk('p', 'prize', S.prizes[cur]));
+                st.appendChild(mk('div', 'num', String(S.wins[S.wins.length - 1].no)));
+                var more = nextIdx() >= 0;
+                var b = mk('button', 'btn', more ? 'Next prize' : 'Finish'); b.onclick = function () { phase = 'ready'; render(); }; st.appendChild(b);
+                var r = mk('button', 'link', 'Winner absent? Draw again for this prize');
+                r.onclick = function () { if (r.dataset.s) { S.wins[S.wins.length - 1].void = 1; save(); phase = 'ready'; render(); run(); } else { r.dataset.s = 1; r.textContent = 'Tap again to cancel this number and redraw'; } };
+                st.appendChild(r);
+            }
+            else if (idx < 0) { st.appendChild(mk('h1', '', 'All prizes drawn')); st.appendChild(mk('p', 'lbl', 'Congratulations to all winners!')); }
+            else if (left <= 0) { st.appendChild(mk('h1', '', 'No numbers left')); }
+            else {
+                var n = valid().length + 1;
+                st.appendChild(mk('p', 'lbl', 'Prize ' + n + ' of ' + S.prizes.length));
+                st.appendChild(mk('p', 'prize', S.prizes[idx]));
+                var b2 = mk('button', 'run', 'RUN'); b2.onclick = run; st.appendChild(b2);
+                st.appendChild(mk('p', 'lbl', 'Serial numbers ' + S.from + ' to ' + S.to + ' · ' + left + ' in the draw'));
+            }
+            var w = $('wins'); w.textContent = '';
+            if (!S.wins.length) w.appendChild(mk('p', 'empty', 'No winners yet.'));
+            S.wins.forEach(function (x) { var d = mk('div', 'w'); var a = mk('span', '', S.prizes[x.i] || '—'); var b = mk(x.void ? 's' : 'b', '', String(x.no)); d.appendChild(a); d.appendChild(b); w.appendChild(d); });
+        }
+        function run() {
+            if (phase === 'wait') return; var idx = nextIdx(); if (idx < 0) return;
+            var total = S.to - S.from + 1; if (S.wins.length >= total) return;
+            cur = idx; phase = 'wait'; render();
+            setTimeout(function () {
+                var no; do { no = S.from + rnd(total) } while (used(no));
+                S.wins.push({ i: idx, no: no }); save(); phase = 'show'; render();
+            }, 1800);
+        }
+        $('edit').onclick = function () { var p = $('panel'); p.hidden = !p.hidden; if (!p.hidden) { $('prizes').value = S.prizes.join('\n'); $('from').value = S.from; $('to').value = S.to; $('rev').checked = S.rev; $('msg').textContent = ''; } };
+        $('save').onclick = function () {
+            var f = parseInt($('from').value, 10), t = parseInt($('to').value, 10);
+            if (isNaN(f) || isNaN(t) || t < f) { $('msg').textContent = 'Last serial number must be greater than the first.'; return; }
+            S.prizes = $('prizes').value.split('\n').map(function (s) { return s.trim() }).filter(Boolean);
+            S.from = f; S.to = t; S.rev = $('rev').checked; save(); phase = 'ready'; render();
+            $('msg').textContent = 'Saved. ' + S.prizes.length + ' prizes, ' + (t - f + 1) + ' serial numbers.';
+        };
+        var armed = false;
+        $('reset').onclick = function () {
+            if (!armed) { armed = true; $('reset').textContent = 'Tap again to clear all winners'; setTimeout(function () { armed = false; $('reset').textContent = 'Clear all results' }, 4000); return; }
+            S.wins = []; save(); armed = false; phase = 'ready'; $('reset').textContent = 'Clear all results'; $('msg').textContent = 'Results cleared.'; render();
+        };
+        render();
+    </script>
+</body>
+
+</html>
