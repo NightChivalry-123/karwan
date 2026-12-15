@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Award, Sparkles } from 'lucide-react';
 import {
   getNextPrizeAfter,
+  getReversePrizeLabel,
   SILVER_GRAMS_PER_COIN,
 } from '../engine/drawEngine';
 import { Language, WinnerRecord } from '../engine/types';
@@ -53,6 +54,9 @@ export const WinnerAnnouncementCard: React.FC<WinnerAnnouncementCardProps> = ({
         </div>
 
         <div className="mt-2 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#D4AF37]/40 bg-[#1B0308]/80 px-5 py-2.5">
+          <span className="rounded-lg bg-[#D4AF37]/20 px-2.5 py-0.5 font-display text-sm font-black text-[#FFE99D] sm:text-base">
+            {getReversePrizeLabel(winner.drawIndex, lang)}
+          </span>
           <span className="font-display text-lg font-extrabold text-[#FFE596] sm:text-2xl">
             {prizeName}
             {winner.totalSlotsInTier > 1
@@ -86,7 +90,9 @@ export const WinnerAnnouncementCard: React.FC<WinnerAnnouncementCardProps> = ({
             </div>
             <div className="mt-0.5 text-sm font-bold text-[#FFE99D]">
               {nextPrize
-                ? `${lang === 'hi' ? nextPrize.tier.nameHi : nextPrize.tier.nameEn}${
+                ? `${getReversePrizeLabel(totalWinnersCount + 1, lang)} • ${
+                    lang === 'hi' ? nextPrize.tier.nameHi : nextPrize.tier.nameEn
+                  }${
                     nextPrize.tier.winnersCount > 1
                       ? ` (${nextPrize.nextSlot}/${nextPrize.tier.winnersCount})`
                       : ''

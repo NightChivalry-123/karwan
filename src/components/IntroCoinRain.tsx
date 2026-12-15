@@ -246,6 +246,21 @@ export const IntroCoinRain: React.FC<IntroCoinRainProps> = ({
           <Sparkles className="h-4 w-4 text-[#F9E076]" />
         </motion.div>
 
+        {/* Karwaan 2.0 Royal Rajasthani Camel & Silver Coin Bag Emblem */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.88 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.4, duration: 0.75 }}
+          className="relative mb-4 h-36 w-32 overflow-hidden rounded-t-[4.5rem] rounded-b-2xl border-2 border-[#F7DE7B]/85 bg-[#24040C] shadow-[0_0_38px_rgba(247,222,123,0.3)] sm:h-44 sm:w-36"
+        >
+          <img
+            src="/images/karwaan-mascot.jpg"
+            alt="Rajasthani Karwaan 2.0 mascot in dhoti-kurta and pagri holding camel and silver coin bag"
+            className="h-full w-full scale-[1.06] object-cover object-top"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24040B]/70 via-transparent to-[#D4AF37]/10" />
+        </motion.div>
+
         {/* Organization Name */}
         <motion.h2
           initial={{ opacity: 0, scale: 0.94 }}

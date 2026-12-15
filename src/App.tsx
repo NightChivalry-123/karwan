@@ -37,6 +37,7 @@ import {
   createInitialDrawState,
   formatWinnersCsv,
   getCurrentPrizeProgress,
+  getReversePrizeLabel,
   markFirstCurtainRevealed,
   prepareNextWinner,
   TOTAL_WINNERS_COUNT,
@@ -277,7 +278,7 @@ export function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `caravan-lucky-draw-2026-winners-${new Date()
+    link.download = `karwaan-2.0-lucky-draw-2026-winners-${new Date()
       .toISOString()
       .slice(0, 10)}.csv`;
     document.body.appendChild(link);
@@ -348,13 +349,18 @@ export function App() {
 
   const currentPrizeBannerText = (() => {
     if (!currentPrize) return t.stage.allCompleteTitle;
+    const rankLabel = getReversePrizeLabel(drawState.winners.length + 1, lang);
     if (currentPrize.tier.id === 'seventh') {
-      return t.stage.seventhProgress(
+      return `${rankLabel} • ${t.stage.seventhProgress(
         currentPrize.nextSlot,
         currentPrize.tier.winnersCount,
-      );
+      )}`;
     }
-    return lang === 'hi' ? currentPrize.tier.nameHi : currentPrize.tier.nameEn;
+    const tierName =
+      lang === 'hi' ? currentPrize.tier.nameHi : currentPrize.tier.nameEn;
+    return currentPrize.tier.id === 'bumper'
+      ? tierName
+      : `${rankLabel} • ${tierName}`;
   })();
 
   return (

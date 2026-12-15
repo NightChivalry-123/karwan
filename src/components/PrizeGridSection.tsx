@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle2, Clock, Sparkles, Trophy } from 'lucide-react';
 import {
   getCurrentPrizeProgress,
+  getReversePrizeLabel,
   PRIZE_TIERS,
   TOTAL_SILVER_COINS,
   TOTAL_WINNERS_COUNT,
@@ -105,7 +106,7 @@ export const PrizeGridSection: React.FC<PrizeGridSectionProps> = ({
                         key={w.id}
                         className="rounded-lg border border-[#D4AF37]/50 bg-[#150307] px-2 py-0.5 font-display text-xs font-bold text-[#FFE693]"
                       >
-                        #{w.token}
+                        {getReversePrizeLabel(w.drawIndex, lang)}: {w.token}
                       </span>
                     ))}
                   </div>

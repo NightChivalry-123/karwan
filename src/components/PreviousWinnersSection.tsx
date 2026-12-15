@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { History, Search } from 'lucide-react';
+import { getReversePrizeLabel } from '../engine/drawEngine';
 import { Language, WinnerRecord } from '../engine/types';
 import { TRANSLATIONS } from '../i18n/translations';
 import { SilverCoinIcon } from './IndianOrnament';
@@ -75,7 +76,7 @@ export const PreviousWinnersSection: React.FC<PreviousWinnersSectionProps> = ({
                 {filtered.map((w) => (
                   <tr key={w.id} className="transition hover:bg-white/5">
                     <td className="px-3 py-3 font-semibold text-[#D6BF97]">
-                      #{w.drawIndex}
+                      {getReversePrizeLabel(w.drawIndex, lang)}
                     </td>
                     <td className="px-3 py-3">
                       <span className="inline-block rounded-lg border border-[#D4AF37]/50 bg-[#140307] px-3 py-1 font-display text-base font-black tracking-wider text-[#FFE68F]">

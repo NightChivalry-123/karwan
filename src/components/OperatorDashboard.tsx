@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import {
   getCurrentPrizeProgress,
+  getReversePrizeLabel,
   PRIZE_TIERS,
   TOTAL_WINNERS_COUNT,
 } from '../engine/drawEngine';
@@ -169,9 +170,11 @@ export const OperatorDashboard: React.FC<OperatorDashboardProps> = ({
             {
               label: t.statsCurrentPrize,
               value: currentPrize
-                ? lang === 'hi'
-                  ? currentPrize.tier.nameHi
-                  : currentPrize.tier.nameEn
+                ? `${getReversePrizeLabel(state.winners.length + 1, lang)} • ${
+                    lang === 'hi'
+                      ? currentPrize.tier.nameHi
+                      : currentPrize.tier.nameEn
+                  }`
                 : '—',
             },
             {

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { soundEngine } from '../audio/soundEngine';
 import { Language } from '../engine/types';
 import { TRANSLATIONS } from '../i18n/translations';
+import { KarwaanHeritageRotator } from './KarwaanHeritageRotator';
 import { SilverCoinBowl } from './SilverCoinBowl';
 
 interface MascotCurtainRevealProps {
@@ -308,6 +309,9 @@ export const MascotCurtainReveal: React.FC<MascotCurtainRevealProps> = ({
           {caption}
         </span>
       </div>
+
+      {/* Auto-Rotating Marwari Quotes & Silver / MYM Heritage Artworks */}
+      <KarwaanHeritageRotator lang={lang} />
     </div>
   );
 };

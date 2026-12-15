@@ -27,7 +27,7 @@ export const PRIZE_TIERS: PrizeTier[] = [
     id: 'sixth',
     order: 2,
     nameEn: '6th Prize',
-    nameHi: 'षष्ठम पुरस्कार',
+    nameHi: 'षष्ठ पुरस्कार',
     winnersCount: 1,
     coinsPerWinner: 5,
     totalCoins: 5,
@@ -386,9 +386,33 @@ export function undoLastDraw(state: PersistedDrawState): PersistedDrawState {
   };
 }
 
+/**
+ * Maps a 1-based chronological drawIndex (1..27) to reverse prize numbering:
+ * Draw 1 -> "26", Draw 2 -> "25", ..., Draw 26 -> "1", Draw 27 -> "Bumper" / "बम्पर".
+ */
+export function getReversePrizeNumber(
+  drawIndex: number,
+  lang: 'hi' | 'en' = 'en',
+): string {
+  if (drawIndex >= TOTAL_WINNERS_COUNT) {
+    return lang === 'hi' ? 'बम्पर' : 'Bumper';
+  }
+  return String(Math.max(1, TOTAL_WINNERS_COUNT - drawIndex));
+}
+
+export function getReversePrizeLabel(
+  drawIndex: number,
+  lang: 'hi' | 'en' = 'en',
+): string {
+  if (drawIndex >= TOTAL_WINNERS_COUNT) {
+    return lang === 'hi' ? 'बम्पर' : 'Bumper';
+  }
+  return `#${Math.max(1, TOTAL_WINNERS_COUNT - drawIndex)}`;
+}
+
 export function formatWinnersCsv(winners: readonly WinnerRecord[]): string {
   const headers = [
-    'Draw #',
+    'Prize No.',
     'Token Number',
     'Prize (English)',
     'Prize (Hindi)',
@@ -406,7 +430,7 @@ export function formatWinnersCsv(winners: readonly WinnerRecord[]): string {
     return str;
   };
   const rows = winners.map((w) => [
-    w.drawIndex,
+    getReversePrizeNumber(w.drawIndex, 'en'),
     w.token,
     w.prizeNameEn,
     w.prizeNameHi,

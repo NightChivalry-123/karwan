@@ -51,9 +51,9 @@ export const EventInfoSection: React.FC<{ lang: Language }> = ({ lang }) => {
           ))}
         </div>
 
-        {/* Special Attraction Box — explicitly separate from 291 prize pool */}
-        <div className="mt-6 rounded-2xl border border-[#E6EEF8]/40 bg-gradient-to-r from-[#2D121D] via-[#3A1423] to-[#2D121D] p-5">
-          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
+        {/* Special Attraction Box + Karwaan 2.0 Heritage Portrait */}
+        <div className="mt-6 grid grid-cols-1 items-center gap-4 rounded-2xl border border-[#E6EEF8]/40 bg-gradient-to-r from-[#2D121D] via-[#3A1423] to-[#2D121D] p-5 md:grid-cols-12">
+          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left md:col-span-9">
             <SilverCoinIcon size={44} className="shrink-0" />
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FFE89C]">
@@ -66,6 +66,17 @@ export const EventInfoSection: React.FC<{ lang: Language }> = ({ lang }) => {
               <p className="mt-1 text-xs text-[#C6D2E2]">
                 {t.specialAttractionDisclaimer}
               </p>
+            </div>
+          </div>
+
+          <div className="flex justify-center md:col-span-3 md:justify-end">
+            <div className="relative h-32 w-28 overflow-hidden rounded-t-[2.5rem] rounded-b-xl border-2 border-[#D4AF37]/75 shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
+              <img
+                src="/images/karwaan-mascot.jpg"
+                alt="Karwaan 2.0 Rajasthani mascot with camel and silver coin bag"
+                className="h-full w-full scale-[1.06] object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#20040B]/60 via-transparent to-transparent" />
             </div>
           </div>
         </div>

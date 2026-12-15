@@ -283,7 +283,7 @@ export const MechanicalNumberReveal: React.FC<MechanicalNumberRevealProps> = ({
         <div className="mb-4 flex items-center justify-center gap-2">
           <div className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#D4AF37]" />
           <span className="gold-text-gradient font-display text-xs font-bold uppercase tracking-[0.28em] sm:text-sm">
-            CARAVAN GOLDEN REEL • 1001 – 5999
+            KARWAAN 2.0 GOLDEN REEL • 1001 – 5999
           </span>
           <div className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#D4AF37]" />
         </div>

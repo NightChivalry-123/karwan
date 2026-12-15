@@ -2,6 +2,10 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { FiveMemberCelebration } from './components/FiveMemberCelebration';
+import {
+  HERITAGE_ROTATE_INTERVAL_MS,
+  KarwaanHeritageRotator,
+} from './components/KarwaanHeritageRotator';
 import { DRAW_STORAGE_KEY } from './engine/storage';
 
 afterEach(() => {
@@ -28,7 +32,7 @@ describe('Caravan Lucky Draw 2026 - UI & Integration (Reverse Order + 7th Auto-R
       screen.getByRole('button', { name: /ENTER LUCKY DRAW/i }),
     );
     expect(screen.getByText(/TOTAL SILVER COINS: 291/i)).toBeTruthy();
-    expect(screen.getByText(/7th Prize – Winner 1 of 20/i)).toBeTruthy();
+    expect(screen.getByText(/#26 • 7th Prize – Winner 1 of 20/i)).toBeTruthy();
     expect(screen.getAllByText('TEAM QUANTASTRA').length).toBeGreaterThan(0);
   });
 
@@ -48,7 +52,7 @@ describe('Caravan Lucky Draw 2026 - UI & Integration (Reverse Order + 7th Auto-R
 
     // Start 7th Prize Auto-Draw
     fireEvent.click(
-      screen.getAllByRole('button', { name: /7वां पुरस्कार ऑटो-ड्रॉ शुरू करें/i })[0],
+      screen.getAllByRole('button', { name: /7वाँ पुरस्कार ऑटो-ड्रॉ शुरू करें/i })[0],
     );
 
     // Complete reveal on Slot 1 and advance past the first-curtain reveal (3.3s)
@@ -114,6 +118,26 @@ describe('Caravan Lucky Draw 2026 - UI & Integration (Reverse Order + 7th Auto-R
     expect(continued).toBe(true);
   });
 
+  it('automatically rotates Marwari quotes and themed visuals on fixed interval', () => {
+    vi.useFakeTimers();
+    render(<KarwaanHeritageRotator lang="en" />);
+
+    expect(screen.getByText(/पगड़ी री शान/i)).toBeTruthy();
+    expect(screen.getByText('Karwaan 2.0 • Marwari Pride')).toBeTruthy();
+
+    act(() => {
+      vi.advanceTimersByTime(HERITAGE_ROTATE_INTERVAL_MS + 600);
+    });
+    expect(screen.getByText(/दियो हाथ सूँ चाँदी रो सिक्को/i)).toBeTruthy();
+    expect(screen.getByText('Gift of Pure Silver • Blessing')).toBeTruthy();
+
+    act(() => {
+      vi.advanceTimersByTime(HERITAGE_ROTATE_INTERVAL_MS + 600);
+    });
+    expect(screen.getByText(/युवा शक्ति अर राष्ट्र शक्ति/i)).toBeTruthy();
+    expect(screen.getByText('Marwari Yuva Manch • Youth Power')).toBeTruthy();
+  });
+
   it('runs full 27-winner reverse-order UI lifecycle from 7th Prize to Bumper Prize ending at 0', () => {
     const { unmount } = render(<App />);
 
@@ -131,7 +155,7 @@ describe('Caravan Lucky Draw 2026 - UI & Integration (Reverse Order + 7th Auto-R
 
     // Draw all 20 7th-prize winners manually via Start/Complete/Stop/Next
     fireEvent.click(
-      screen.getAllByRole('button', { name: /7वां पुरस्कार ऑटो-ड्रॉ शुरू करें/i })[0],
+      screen.getAllByRole('button', { name: /7वाँ पुरस्कार ऑटो-ड्रॉ शुरू करें/i })[0],
     );
     fireEvent.click(
       screen.getAllByRole('button', { name: /ऑटो-ड्रॉ रोकें/i })[0],
@@ -140,7 +164,7 @@ describe('Caravan Lucky Draw 2026 - UI & Integration (Reverse Order + 7th Auto-R
     for (let i = 0; i < 20; i++) {
       if (i > 0) {
         fireEvent.click(
-          screen.getAllByRole('button', { name: /7वां पुरस्कार ऑटो-ड्रॉ शुरू करें|START DRAW/i })[0],
+          screen.getAllByRole('button', { name: /7वाँ पुरस्कार ऑटो-ड्रॉ शुरू करें|START DRAW/i })[0],
         );
         const stopBtns = screen.queryAllByRole('button', { name: /ऑटो-ड्रॉ रोकें/i });
         if (stopBtns.length > 0) fireEvent.click(stopBtns[0]);

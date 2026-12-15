@@ -7,6 +7,8 @@ import {
   formatWinnersCsv,
   generateUniqueToken,
   getCurrentPrizeProgress,
+  getReversePrizeLabel,
+  getReversePrizeNumber,
   prepareNextWinner,
   PRIZE_TIERS,
   TOKEN_MAX,
@@ -109,6 +111,15 @@ describe('Caravan Lucky Draw 2026 - Draw Engine (Reverse Order)', () => {
     expect(state.winners.length).toBe(27);
     expect(state.winners[0].prizeId).toBe('seventh');
     expect(state.winners[26].prizeId).toBe('bumper');
+    expect(getReversePrizeNumber(1)).toBe('26');
+    expect(getReversePrizeNumber(20)).toBe('7');
+    expect(getReversePrizeNumber(21)).toBe('6');
+    expect(getReversePrizeNumber(26)).toBe('1');
+    expect(getReversePrizeNumber(27, 'en')).toBe('Bumper');
+    expect(getReversePrizeNumber(27, 'hi')).toBe('बम्पर');
+    expect(getReversePrizeLabel(1)).toBe('#26');
+    expect(getReversePrizeLabel(26)).toBe('#1');
+    expect(getReversePrizeLabel(27, 'en')).toBe('Bumper');
     expect(state.remainingCoins).toBe(0);
     expect(state.phase).toBe('completed');
     // Verify 27 strictly unique tokens
@@ -136,6 +147,8 @@ describe('Caravan Lucky Draw 2026 - Draw Engine (Reverse Order)', () => {
     state = commitRevealedWinner(state).state;
     const csv = formatWinnersCsv(state.winners);
     expect(csv.startsWith('\uFEFF')).toBe(true);
+    expect(csv).toContain('Prize No.');
+    expect(csv).toContain('26,');
     expect(csv).toContain('7th Prize');
     expect(csv).toContain('सप्तम पुरस्कार');
     expect(csv).toContain('3');
